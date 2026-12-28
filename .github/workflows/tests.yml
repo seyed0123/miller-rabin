@@ -1,0 +1,30 @@
+name: آزمون‌های آزمایشگاه
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: ${{ matrix.mode }} / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
+        mode: [student]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: نصب وابستگی‌ها
+        run: python -m pip install -r requirements.txt -e .
+      - name: اجرای آزمون 
+        if: matrix.mode == 'student'
+        run: python -m pytest -ra --junitxml=results.xml
+      - name: ذخیره گزارش آزمون
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.mode }}-${{ matrix.python }}
+          path: results.xml

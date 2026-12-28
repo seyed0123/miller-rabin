@@ -47,8 +47,7 @@ This runs the test suite against the implementation in `src/primality/`. The tes
 ├── requirements.txt
 ├── pyproject.toml
 ├── docs/
-│   ├── preamble.tex        # Shared LaTeX template and Vazirmatn font setup
-│   └── assignment.fa.tex   # Single assignment statement and run guide
+│   └── assignment.fa.tex   # Self-contained assignment statement and run guide
 ├── src/primality/
 │   ├── __init__.py
 │   ├── fermat.py           # fermat_test
