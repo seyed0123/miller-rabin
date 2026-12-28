@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آزمایشگاه اعداد اول</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><span class="tag">آزمایشگاه الگوریتم‌ها</span><h1>اول بودن را آزمایش کنید</h1>
+  <p>رفتار فرما و میلر–رابین را ببینید، مراحل را دنبال کنید و تفاوت نتیجه احتمالی با اثبات را بشناسید.</p></header>
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title">یک عدد، دو نگاه</h2>
+    <form id="experiment" novalidate>
+      <div class="fields">
+        <label class="wide">عدد مورد آزمایش (n)<input id="number" name="n" type="text" inputmode="numeric" value="561" maxlength="151" required aria-describedby="number-help"></label>
+        <small id="number-help" class="wide">حداکثر ۱۵۰ رقم؛ ارقام فارسی و انگلیسی پذیرفته می‌شوند.</small>
+        <label>تعداد دور (k)<input id="rounds" type="number" min="1" max="40" value="10" required></label>
+        <label>انتخاب الگوریتم<select id="algorithm"><option value="compare">مقایسه هر دو</option><option value="fermat">آزمون فرما</option><option value="miller_rabin">آزمون میلر–رابین</option></select></label>
+        <label class="wide">بذر تصادفی (اختیاری)<input id="seed" type="text" inputmode="numeric" maxlength="101" placeholder="برای تکرارپذیری، مثلاً ۴۲"></label>
+      </div>
+      <p class="hint">بذر ثابت برای بازتولید آزمایش است. کران احتمالاتی فقط با انتخاب مستقل و یکنواخت پایه‌ها معنا دارد.</p>
+      <button id="run" type="submit">اجرای آزمایش</button>
+    </form>
+  </section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="results" class="results" aria-label="نتایج آزمایش" aria-busy="false"></section>
+  <footer>پاسخ «احتمالاً اول» به معنای اثبات اول بودن نیست. توابع Python دانشجو تمام محاسبات را انجام می‌دهند.</footer>
+</main>
+</body>
+</html>
